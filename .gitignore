@@ -1,0 +1,13 @@
+node_modules/
+.next/
+frontend/out/
+deploy/build/
+backend/config/config.php
+backend/public/api/backend-path.php
+backend/storage/logs/*
+backend/storage/mail/*
+backend/storage/tmp/*
+!.gitkeep
+.env*
+!.env.example
+.local/

@@ -1,0 +1,37 @@
+# Document root of app.axiontel.co. Installed as .htaccess by deploy/package.mjs.
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
+
+RewriteEngine On
+
+# HTTPS (both checks: Hostinger may terminate TLS at a proxy)
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Private files; .well-known stays open for SSL renewal
+RewriteRule ^api/backend-path\.php$ - [F,L]
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+# Every /api request goes to PHP and never to a static page
+RewriteRule ^api(/.*)?$ api/index.php [END]
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # Popups must stay connected for Facebook sign-in.
+  Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+  # Static export needs inline bootstrap scripts. setifempty keeps the stricter policy PHP sends with media files.
+  Header setifempty Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.facebook.com; media-src 'self'; font-src 'self'; connect-src 'self' https://*.facebook.com https://connect.facebook.net; frame-src https://*.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <If "%{REQUEST_URI} =~ m#^/_next/static/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>

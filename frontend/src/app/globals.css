@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --ink: #0b1437;
+  --mut: #5a6584;
+  --line: #e2e7f1;
+  --soft: #eef2fb;
+  --brand: #223cff;
+  --brand-ink: #1d33d9;
+  --good: #0f7a4b;
+  --warn: #965a00;
+  --bad: #c42b2b;
+}
+
+.dark {
+  --bg: #060b1f;
+  --card: #0d1533;
+  --ink: #edf1ff;
+  --mut: #9aa7cc;
+  --line: #1f2a52;
+  --soft: #15204a;
+  --brand: #3d55ff;
+  --brand-ink: #8fb6ff;
+  --good: #4fd39a;
+  --warn: #f2b457;
+  --bad: #ff8484;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-navy: #020a2d;
+  --color-sky: #5cb4fb;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+button:not(:disabled),
+select {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

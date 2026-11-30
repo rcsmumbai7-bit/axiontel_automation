@@ -1,0 +1,53 @@
+name: Deploy to BigRock
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: production
+  cancel-in-progress: false
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+  deploy:
+    needs: test
+    # Off until the server is prepared and the repository variable DEPLOY_ENABLED is set to true.
+    if: vars.DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: production
+    env:
+      HOST: ${{ vars.BIGROCK_HOST }}
+      PORT: ${{ vars.BIGROCK_PORT }}
+      SSH_USER: ${{ vars.BIGROCK_USER }}
+      DOCROOT: ${{ vars.BIGROCK_DOCROOT }}
+      PHP_BIN: ${{ vars.BIGROCK_PHP }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: build
+      - name: Prepare SSH
+        env:
+          KEY: ${{ secrets.BIGROCK_SSH_KEY }}
+          KNOWN: ${{ secrets.BIGROCK_KNOWN_HOSTS }}
+        run: |
+          for v in HOST SSH_USER DOCROOT KEY KNOWN; do [ -n "${!v}" ] || { echo "Missing setting: $v"; exit 1; }; done
+          install -d -m 700 ~/.ssh
+          (umask 077; printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/id_deploy; printf '%s\n' "$KNOWN" | tr -d '\r' > ~/.ssh/known_hosts)
+      - name: Upload and activate
+        run: |
+          S=(-i ~/.ssh/id_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20)
+          # These belong to the server and are never overwritten.
+          tar -czf site.tgz --exclude=public_html/api/backend-path.php --exclude=axiontel_private/config/config.php --exclude=axiontel_private/config/.env --exclude=axiontel_private/storage -C build .
+          ssh "${S[@]}" -p "${PORT:-22}" "$SSH_USER@$HOST" 'umask 077; cat > "$HOME/axiontel_upload.tgz"' < site.tgz
+          ssh "${S[@]}" -p "${PORT:-22}" "$SSH_USER@$HOST" "bash -s -- $(printf '%q %q' "$DOCROOT" "${PHP_BIN:-php}")" < deploy/remote.sh
+      - name: Check the live site
+        run: |
+          curl -fsS --retry 5 --retry-delay 5 -o /dev/null https://app.axiontel.co/login/
+          curl -fsS --retry 5 --retry-delay 5 https://app.axiontel.co/api/v1/auth/me | grep -q '"success":true'
+          for p in .htaccess .env api/backend-path.php; do test "$(curl -s -o /dev/null -w '%{http_code}' "https://app.axiontel.co/$p")" -ge 400; done
