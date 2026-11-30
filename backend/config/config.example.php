@@ -2,8 +2,8 @@
 // Copy to config.php OUTSIDE the web root and fill in. Never commit config.php.
 return [
     'env' => 'production',                       // 'local' disables Secure cookies and the HTTPS requirement
-    'app_url' => 'https://app.axiontel.co',
-    'allowed_origins' => ['https://app.axiontel.co'],
+    'app_url' => 'https://automation.axiontel.co',
+    'allowed_origins' => ['https://automation.axiontel.co'],
     'app_key' => '',                             // php -r "echo base64_encode(random_bytes(32));"  Losing it makes stored tokens unreadable.
     'db' => ['host' => 'localhost', 'port' => 3306, 'name' => '', 'user' => '', 'pass' => ''],
     // 'smtp' (recommended) or 'mail' (PHP mail()). 'log' only writes files to storage/mail and is for development. Test: php bin/test_mail.php you@example.com

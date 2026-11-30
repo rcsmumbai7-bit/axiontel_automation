@@ -5,7 +5,7 @@ Nothing here has been run on your Hostinger account yet. Steps marked **check** 
 ## Before you start
 - PHP 8.2 or newer with `curl`, `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`. **Check** in hPanel > PHP Configuration.
 - A MySQL database and user (hPanel > Databases).
-- The subdomain `app.axiontel.co` with SSL on. **Check its document root.** It must be its own folder. If hPanel puts it inside the marketing site's `public_html`, upload only into that subfolder and never touch the files around it.
+- The subdomain `automation.axiontel.co` with SSL on. **Check its document root.** It must be its own folder. If hPanel puts it inside the marketing site's `public_html`, upload only into that subfolder and never touch the files around it.
 - SSH access makes this easier. **Check** that your plan includes it.
 
 ## 1. Build (on your PC)
@@ -19,7 +19,7 @@ node ../deploy/package.mjs
 This creates `deploy/build/public_html` and `deploy/build/axiontel_private`. Always upload the packaged folder, not `frontend/out`: packaging repairs file names that Next.js writes differently on Windows.
 
 ## 2. Upload
-- Contents of `deploy/build/public_html` go into the document root of `app.axiontel.co`, including `.htaccess`.
+- Contents of `deploy/build/public_html` go into the document root of `automation.axiontel.co`, including `.htaccess`.
 - `deploy/build/axiontel_private` goes in your home folder, **outside every document root**, for example `/home/uXXXXXXXX/axiontel_private`.
 - Edit `api/backend-path.php` in the document root so it returns that absolute path.
 
@@ -50,9 +50,9 @@ Create the mailbox `no-reply@axiontel.co` and set up SPF and DKIM for the domain
 Register and verify an account, then: `php ~/axiontel_private/bin/make_admin.php you@example.com`
 
 ## 8. Check
-- `https://app.axiontel.co/login/` loads, and refreshing `/inbox/` works.
-- `https://app.axiontel.co/api/v1/auth/me` returns JSON.
-- `https://app.axiontel.co/api/backend-path.php` and `/.htaccess` are refused.
+- `https://automation.axiontel.co/login/` loads, and refreshing `/inbox/` works.
+- `https://automation.axiontel.co/api/v1/auth/me` returns JSON.
+- `https://automation.axiontel.co/api/backend-path.php` and `/.htaccess` are refused.
 - `https://axiontel.co` is unchanged.
 - Then follow `META_WHATSAPP_SETUP.md` and `WEBHOOK_SETUP.md`.
 
