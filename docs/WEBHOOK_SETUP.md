@@ -1,7 +1,7 @@
 # Webhook
 
 1. In the Meta app: WhatsApp > Configuration.
-2. Callback URL: `https://app.axiontel.co/api/webhooks/whatsapp`. Verify token: the `verify_token` from `config.php`.
+2. Callback URL: `https://automation.axiontel.co/api/webhooks/whatsapp`. Verify token: the `verify_token` from `config.php`.
 3. Subscribe to `messages`, `message_template_status_update`, `phone_number_quality_update` and `account_update`.
 
 ## How it works
@@ -20,5 +20,5 @@ Each message in an event is processed separately, so a malformed one cannot bloc
 ```
 BODY='{"entry":[]}'
 SIG=$(printf %s "$BODY" | openssl dgst -sha256 -hmac "$APP_SECRET" | sed 's/.* //')
-curl -X POST https://app.axiontel.co/api/webhooks/whatsapp -H "X-Hub-Signature-256: sha256=$SIG" -d "$BODY"
+curl -X POST https://automation.axiontel.co/api/webhooks/whatsapp -H "X-Hub-Signature-256: sha256=$SIG" -d "$BODY"
 ```

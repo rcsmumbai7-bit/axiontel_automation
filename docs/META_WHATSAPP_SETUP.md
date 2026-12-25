@@ -18,7 +18,7 @@ A test number is not enough. You need:
 1. Business verification and Tech Provider (or Solution Partner) status.
 2. App Review with advanced access to both permissions above.
 3. A Facebook Login for Business configuration of type WhatsApp Embedded Signup. Put its ID in `config_id`.
-4. In Facebook Login for Business settings: Client OAuth, Web OAuth, Enforce HTTPS, Embedded Browser OAuth, Strict Mode and JavaScript SDK login all on. Add `https://app.axiontel.co/` to allowed domains and valid redirect URIs.
+4. In Facebook Login for Business settings: Client OAuth, Web OAuth, Enforce HTTPS, Embedded Browser OAuth, Strict Mode and JavaScript SDK login all on. Add `https://automation.axiontel.co/` to allowed domains and valid redirect URIs.
 
 The app uses Embedded Signup **v4**, whose result contains `waba_id`. It also accepts the v5 field `messaging_account_ids`. The server exchanges the code, subscribes the app to webhooks and, when a PIN is given, registers the number.
 

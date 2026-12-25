@@ -1,4 +1,4 @@
-# Document root of app.axiontel.co. Installed as .htaccess by deploy/package.mjs.
+# Document root of automation.axiontel.co. Installed as .htaccess by deploy/package.mjs.
 Options -Indexes -MultiViews
 DirectoryIndex index.html
 ErrorDocument 404 /404.html

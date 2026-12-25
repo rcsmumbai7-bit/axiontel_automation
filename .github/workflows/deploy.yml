@@ -48,6 +48,6 @@ jobs:
           ssh "${S[@]}" -p "${PORT:-22}" "$SSH_USER@$HOST" "bash -s -- $(printf '%q %q' "$DOCROOT" "${PHP_BIN:-php}")" < deploy/remote.sh
       - name: Check the live site
         run: |
-          curl -fsS --retry 5 --retry-delay 5 -o /dev/null https://app.axiontel.co/login/
-          curl -fsS --retry 5 --retry-delay 5 https://app.axiontel.co/api/v1/auth/me | grep -q '"success":true'
-          for p in .htaccess .env api/backend-path.php; do test "$(curl -s -o /dev/null -w '%{http_code}' "https://app.axiontel.co/$p")" -ge 400; done
+          curl -fsS --retry 5 --retry-delay 5 -o /dev/null https://automation.axiontel.co/login/
+          curl -fsS --retry 5 --retry-delay 5 https://automation.axiontel.co/api/v1/auth/me | grep -q '"success":true'
+          for p in .htaccess .env api/backend-path.php; do test "$(curl -s -o /dev/null -w '%{http_code}' "https://automation.axiontel.co/$p")" -ge 400; done
